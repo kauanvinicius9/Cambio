@@ -160,3 +160,32 @@ Each `push` on the branch `main`:
 
 > [!NOTE]
 **Note about asset routing**: When hosted in the default GitHub Pages subdirectory `https://<user>.github.io/<repository>/`, the property `base` in file `vite.config.ts` should reflect the exact repository name `base: "/<repository>/"`. In domains configured via DNS record `CNAME`, uses `base: "/"`.
+
+--- 
+
+- ✅ Build
+- ✅ Deploy
+
+### Build
+
+| Step | Time |
+|------|------|
+| Set up job | 2 seconds |
+| Code checkout | 1 second |
+| Configure Node.js | 1 second |
+| Install dependences | 3 seconds |
+| Build of project | 2 seconds |
+| Configure GitHub Pages | 0 seconds |
+| Artefact upload | 2 seconds |
+| Post configure Node.js | 1 second |
+| Post code checkout | 1 second | 
+| Complete job | 0 second |
+
+### Deploy
+
+| Step | Time | 
+|------|------|
+| Set up job | 1 second |
+| GitHub Pages deployment | 6 seconds |
+| Complete job | 0 second |
+
