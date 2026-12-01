@@ -1,8 +1,5 @@
 # Technical Documentation - Cambio
 
-> [!WARNING]
-This URL is not available yet.
-
 ## Overview
 
 Câmbio is a mobile-first web application for simulating currency conversion, focusing on the Brazilian Real and international currencies. The system allows you to calculate the effective cost of foreign currency buying and selling operations by considering not only the real-time commercial quotation, but also practical charges in the Brazilian market: exchange house spread and IOF (Tax on Financial Operations) according to the payment method.
