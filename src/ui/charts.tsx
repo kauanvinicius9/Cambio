@@ -32,7 +32,14 @@ export function PriceHistoryChart({ points, currencyCode }: PriceHistoryChartPro
             <XAxis dataKey="date" hide />
             <YAxis domain={[min, max]} hide />
 
-            <Tooltip formatter={(value: number) => [`R$ ${value.toFixed(4)}`, currencyCode]} labelFormatter={(label) => `Data: ${label}`}/>
+            <Tooltip formatter={(value: unknown) => {
+              if (typeof value === "number") {
+                return [`R$ ${value.toFixed(4)}`, currencyCode];
+              }
+              const numeric = Number(value);
+              return [Number.isFinite(numeric) ? `R$ ${numeric.toFixed(4)}` : "", currencyCode]
+            }}
+            labelFormatter={(label) => `Data: ${label}`}/>
 
             <Area type="monotone" dataKey="rate" stroke="var(--gold)" strokeWidth={2.2} fill="url(#goldChartArea)" isAnimationActive={true} animationBegin={0} animationDuration={500} animationEasing="ease-out"/>
           </AreaChart>
