@@ -1,5 +1,39 @@
 import type { HistoricalPoint } from "../data/rates";
+import { useState, useRef, useEffect } from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+
+// Contagem de valores com animação
+function useAnimatedNumber(target: number, duration = 600) {
+  const [value, setValue] = useState(target);
+  const currentValue = useRef(target);
+
+  useEffect(() => {
+    const startValue = currentValue.current;
+    const startTime = performance.now();
+    let frame: number;
+
+    const animate = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      const nextValue = startValue + (target - startValue) * eased;
+
+      currentValue.current = nextValue;
+      setValue(nextValue);
+
+      if (progress < 1) {
+        frame = requestAnimationFrame(animate);
+      }
+    };
+
+    frame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+
+  return value;
+}
+
 
 export interface PriceHistoryChartProps {
   points: HistoricalPoint[];
@@ -16,6 +50,10 @@ export function PriceHistoryChart({ points, currencyCode }: PriceHistoryChartPro
   const rates = points.map((p) => p.rate);
   const min = Math.min(...rates);
   const max = Math.max(...rates);
+
+  // Valores com animação
+  const animatedMin = useAnimatedNumber(min);
+  const animatedMax = useAnimatedNumber(max);
 
   return (
     <div>
@@ -47,8 +85,8 @@ export function PriceHistoryChart({ points, currencyCode }: PriceHistoryChartPro
       </div>
 
       <div className="breakdown-row" style={{ marginTop: 8, fontSize: "0.78rem" }}>
-        <span>Mín: R$ {min.toFixed(4)}</span>
-        <span>Máx: R$ {max.toFixed(4)}</span>
+        <span>Mín: R$ {animatedMin.toFixed(4)}</span>
+        <span>Máx: R$ {animatedMax.toFixed(4)}</span>
       </div>
     </div>
   );
