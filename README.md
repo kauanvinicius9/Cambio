@@ -10,16 +10,6 @@ Câmbio is a mobile-first web application for simulating currency conversion, fo
 - **Cost Transparency**: Detailed breakdown between commercial value, spread increase, taxation, and final effective rate;
 - **Historical View**: Rendering of variation charts from the last 30 days in native `SVG`, avoiding heavy charting libraries.
 
-## Tech Stack
-
-| Layer | Tool | Function |
-| :--- | :--- | :--- |
-| User Interface | React + TypeScript | Componentization, typing, and state reactivity |
-| Build & Bundler | Vite + NodeJS | Fast build, hot-reload, and production-optimized packaging |
-| Styling | CSS3 | Monochrome design system with gold accents and theme support |
-| Exchange Data | Frankfurter API | Fetching currency catalogs, daily quotes, and historical series |
-| CI/CD & Hosting | GitHub Actions + GitHub Pages | Automated build and continuous publishing with every push to the branch |
-
 ## Integration
 
 The application uses the **Frankfurter API**, an open service based on reference data published by the **European Central Bank**, without the need for an authentication key.
