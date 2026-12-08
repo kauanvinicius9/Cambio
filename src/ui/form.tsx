@@ -15,6 +15,8 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
   const [amountText, setAmountText] = useState<string>("1000");
   const [iofText, setIofText] = useState<string>("1.1");
   const [spreadText, setSpreadText] = useState<string>("2.0");
+  const [feeText, setFeeText] = useState<string>("0");
+  const [denominationText, setDenominationText] = useState<string>("10");
 
   const priority = currencies.filter((c) => priorityCodes.includes(c.code));
   const others = currencies.filter((c) => !priorityCodes.includes(c.code));
@@ -22,24 +24,27 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
   useEffect(() => {
     const amount = Math.max(0, parseFloat(amountText) || 0);
     const spread = Math.max(0, parseFloat(spreadText) || 0);
+    const fee = Math.max(0, parseFloat(feeText) || 0);
+    const denomination = Math.max(1, parseFloat(denominationText) || 10);
     const iof = parseFloat(iofText);
     const iofPercent = Number.isNaN(iof) ? 1.1 : iof;
+    const paymentMethod = iofPercent === 1.1 ? "cash_money" : "prepaid-card";
 
-    onChange({ currency, amount, direction, paymentMethod: iofPercent === 1.1 ? "cash_money" : "prepaid_card", exchangeHouseSpread: spread, iofPercent });
-  }, [currency, amountText, direction, iofText, spreadText, onChange]);
+    onChange({ currency, amount, direction, paymentMethod, exchangeHouseSpread: spread, iofPercent, operationalFeeBRL: fee, banknoteDenomination: denomination });
+  }, [currency, amountText, direction, iofText, spreadText, onChange, feeText, denominationText]);
 
-  const amountLabel =
-    direction === "foreign_to_brl" ? `Valor em ${currency}` : "Valor em Reais (BRL)";
+  const amountLabel = direction === "foreign_to_brl" ? `Valor em ${currency}` : "Valor em Reais (BRL)";
+  const isCash = parseFloat(iofText) === 1.1;
 
   return (
     <form className="form-grid" onSubmit={(e) => e.preventDefault()}>
       <div className="direction-toggle">
         <button type="button" id="dir-foreign-to-brl" className={`dir-btn ${direction === "foreign_to_brl" ? "active" : ""}`} onClick={() => setDirection("foreign_to_brl")}>
-          Comprar (Moeda → BRL)
+          Vender (Moeda → BRL)
         </button>
 
         <button type="button" id="dir-brl-to-foreign" className={`dir-btn ${direction === "brl_to_foreign" ? "active" : ""}`} onClick={() => setDirection("brl_to_foreign")}>
-          Reais (BRL → Moeda)
+          Comprar (BRL → Moeda)
         </button>
       </div>
 
@@ -77,6 +82,13 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
           <label htmlFor="spread-input">Spread Casa (%)</label>
           <input type="number" id="spread-input" value={spreadText} min="0" max="20" step="0.1" onChange={(e) => setSpreadText(e.target.value)}/>
         </div>
+
+        {isCash && direction === "brl_to_foreign" && (
+          <div className="input-group">
+            <label htmlFor="denom-input">Múltiplo de cédula ({currency})</label>
+            <input type="number" id="denom-input" value={denominationText} min="1" step="1" onChange={(e) => setDenominationText(e.target.value)} />
+          </div>
+        )}
       </div>
     </form>
   );

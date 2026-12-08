@@ -32,7 +32,7 @@ The application uses the **Frankfurter API**, an open service based on reference
 
 2. **Current Quotes**
    - Request: `GET /latest?from=BRL`
-   - Normalization: Since the API returns the amount in foreign currency per `1 BRL` ($R_{\text{BRL} \to X}$), the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais** ($C_{\text{commercial}}$):
+   - Normalization: Since the API returns the amount in foreign currency per `1 BRL`, the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais**:
 
 $$
 C_{\text{commercial}} = \frac{1}{R_{\text{BRL} \to X}}
@@ -59,48 +59,33 @@ Financial calculation is performed synchronously and deterministically whenever 
 
 ## Applied Formulas
 
-### 1. Quote with Spread ($C_{\text{spread}}$)
+### Effective Quote with Spread
 
-$$
-C_{\text{spread}} = C_{\text{commercial}} \times \left(1 + \frac{\text{Spread}}{100}\right)
-$$
+- Buying foreign currency (`BRL → Currency`): `Cotação Efetiva = Cotação Comercial x (1 + Spread / 100)`.
+- Selling foreign currency (`Currency → BRL`): `Cotação Efetiva = Cotação Comercial x (1 - Spread / 100)`.
 
-### 2. Mode 1 — Purchase of Foreign Currency (`foreign_to_brl`)
+### Foreign Currency Purchase with Reais (`BRL → Moeda`)
 
-Given a desired amount $M_{\text{est}}$ in foreign currency:
+Given a desired amount in foreign currency:
 
-- **Base value in Reais**: $V_{\text{base}} = M_{\text{est}} \times C_{\text{commercial}}$
-- **Spread cost in BRL**: $V_{\text{spread}} = M_{\text{est}} \times (C_{\text{spread}} - C_{\text{commercial}})$
-- **Taxable subtotal**: $V_{\text{sub}} = M_{\text{est}} \times C_{\text{spread}}$
-- **IOF value in BRL**: $V_{\text{iof}} = V_{\text{sub}} \times \left(\frac{\text{IOF}}{100}\right)$
+- **Amount after fixed fee**: `Valor Líquido = max(0, Valor BRL - Tarifa Fixa)`.
+- **Base without IOF**: `Base sem IOF = Valor Líquido / (1 + IOF / 100)`.
+- **IOF applied**: `IOF (BRL) Valor Líquido - Base sem IOF`.
+- **Theorical value in the foreign currency**: `Valor Bruto Moeda = Base sem IOF / Cotação Efetiva`.
+- **Cash rouding when applicable**: `Valor Entregue = floor(Valor Bruto Moeda / Múltiplo da Cédula) x Múltiplo da Cédula`. (If not cash: `Valor Entregue = Valor Bruto Moeda`).
 
-**Total Payable in BRL:**
+### Foreign Currency Sale to Reais (`Moeda → BRL`)
 
-$$
-V_{\text{total}} = V_{\text{sub}} + V_{\text{iof}}
-$$
+Given the amount in the foreign currency:
 
-**Total Effective Rate:**
+- **Gross value in BRL**: `Bruto (BRL) = Qtd Moeda x Cotação Efetiva`.
+- **IOF applied in BRL**: `IOF (BRL) = Bruto (BRL) x (IOF / 100)`.
+- **Total net to receive in BRL**: `Total Recebido (BRL) = max(0, Bruto (BRL) - IOF (BRL) - Tarifa Fixa)`.
 
-$$
-C_{\text{effective}} = \frac{V_{\text{total}}}{M_{\text{est}}}
-$$
+### Spread Cost and VET
 
-### 3. Mode 2 — Conversion from Reais (`brl_to_foreign`)
-
-Given a fixed budget $V_{\text{total}}$ in BRL:
-
-**Total Effective Rate:**
-
-$$
-C_{\text{effective}} = C_{\text{spread}} \times \left(1 + \frac{\text{IOF}}{100}\right)
-$$
-
-**Amount Purchased in Foreign Currency:**
-
-$$
-M_{\text{est}} = \frac{V_{\text{total}}}{C_{\text{effective}}}
-$$
+- **Spread cost in BRL**: `Custo Spread (BRL) = | Cotação Efetiva - Cotação Comercial | x Quantidade de Referência`.
+- **VET for 1 unit of foreign currency**: `VET = Total em BRL / Quantidade de Referência`.
 
 ## Design System and Graphic Visualization
 
@@ -110,20 +95,6 @@ The interface uses custom CSS variables applied to the `data-theme` attribute on
 
 - **Dark Mode `[data-theme="dark"]`**: Matte black background (`#0C0C0C`), graphite cards (`#161616`), and metallic gold accents (`#D4AF37`);
 - **Light Mode `:root`**: Soft gray background (`#F5F5F5`), white cards (`#FFFFFF`), and dark gold accents (`#B88B2A`).
-
-### SVG Chart
-
-The `PriceHistoryChart` component maps the vector of historical points $\{t_i, r_i\}$ into normalized coordinates inside a responsive `viewBox="0 0 420 140"`:
-
-$$
-x_i = \text{pad} + \left(\frac{i}{N - 1}\right) \times (W - 2 \cdot \text{pad})
-$$
-
-$$
-y_i = \text{pad} + \left(1 - \frac{r_i - r_{\min}}{r_{\max} - r_{\min}}\right) \times (H - 2 \cdot \text{pad})
-$$
-
-The rendering combines `<polyline />` for the trendline and `<polygon />` filled with a `<linearGradient />` for visual highlight.
 
 ## Local Environment and Deployment Pipeline
 
@@ -163,29 +134,13 @@ Each `push` on the branch `main`:
 
 --- 
 
-- ✅ Build
-- ✅ Deploy
+- **IOF**: Tax on Financial Transactions. Only tax on the list. Charged by the federal government and goes straight to the IRS, not to the exchange house.
 
-### Build
+- **Commercial Quotation**: Base price of the currency or international financial market, without any margin or tax included.
 
-| Step | Time |
-|------|------|
-| Set up job | 2 seconds |
-| Code checkout | 1 second |
-| Configure Node.js | 1 second |
-| Install dependences | 3 seconds |
-| Build of project | 2 seconds |
-| Configure GitHub Pages | 0 seconds |
-| Artefact upload | 2 seconds |
-| Post configure Node.js | 1 second |
-| Post code checkout | 1 second | 
-| Complete job | 0 second |
+- **Spread**: Profit / margin of the exchange house or the bank, on top of commercial quotation, sending or service, and not a government tax.
 
-### Deploy
+- **Operacional Rate**: Service fee charged by the institution, like a contract, shipping, or service fee, and not a government tax.
 
-| Step | Time | 
-|------|------|
-| Set up job | 1 second |
-| GitHub Pages deployment | 6 seconds |
-| Complete job | 0 second |
+- **VET**: Total Effective Value (TEV). It is not an extra change, it is thr final result per unit of currency already adding everthing up: `Cotação + Spread + IOF + Tarifa`. The Central Bank requires institutions to show the TEV so the customer can actually compare how much each currency will really cost.
 

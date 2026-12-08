@@ -19,7 +19,17 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [params, setParams] = useState<SimulationParams>({ currency: "USD", amount: 1000, direction: "foreign_to_brl", paymentMethod: "cash_money", exchangeHouseSpread: 2.0, iofPercent: 1.1 });
+  const [params, setParams] = useState<SimulationParams>({ 
+    currency: "USD",
+    amount: 1000, 
+    direction: "brl_to_foreign", 
+    paymentMethod: "cash_money", 
+    exchangeHouseSpread: 2.0, 
+    iofPercent: 1.1,
+    operationalFeeBRL: 0,
+    banknoteDenomination: 10,
+  });
+
   const [history, setHistory] = useState<HistoricalPoint[]>([]);
 
   useEffect(() => {
@@ -32,7 +42,10 @@ export function App() {
     (async () => {
       try {
         setLoading(true);
-        const [allCurrencies, latest] = await Promise.all([ fetchAllCurrencies(), fetchLatestRatesFromBRL(),
+        const [allCurrencies, latest] = await Promise.all(
+          [ 
+            fetchAllCurrencies(),
+            fetchLatestRatesFromBRL(),
         ]);
 
         if (!active) return;
