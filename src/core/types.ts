@@ -21,7 +21,7 @@ export interface SimulationResult {
     sourceAmount: number;
     targetAmount: number;
     rawTargetAmount: number;
-    roundedCashAmount: number;
+    roundedCashAmount?: number;
     denomidationUsed?: number;
     commercialRate: number;
     effectiveRate: number;

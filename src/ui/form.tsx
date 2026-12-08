@@ -28,7 +28,7 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
     const denomination = Math.max(1, parseFloat(denominationText) || 10);
     const iof = parseFloat(iofText);
     const iofPercent = Number.isNaN(iof) ? 1.1 : iof;
-    const paymentMethod = iofPercent === 1.1 ? "cash_money" : "prepaid-card";
+    const paymentMethod = iofPercent === 1.1 ? "cash_money" : "prepaid_card";
 
     onChange({ currency, amount, direction, paymentMethod, exchangeHouseSpread: spread, iofPercent, operationalFeeBRL: fee, banknoteDenomination: denomination });
   }, [currency, amountText, direction, iofText, spreadText, onChange, feeText, denominationText]);
@@ -81,6 +81,11 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
         <div className="input-group">
           <label htmlFor="spread-input">Spread Casa (%)</label>
           <input type="number" id="spread-input" value={spreadText} min="0" max="20" step="0.1" onChange={(e) => setSpreadText(e.target.value)}/>
+        </div>
+
+        <div className="input-group">
+          <label htmlFor="spread-input">Tarifa Operacional (R$)</label>
+          <input type="number" id="fee-input" value={feeText} min="0" max="0.5" step="0.5" onChange={(e) => setFeeText(e.target.value)}/>
         </div>
 
         {isCash && direction === "brl_to_foreign" && (
