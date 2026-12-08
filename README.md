@@ -32,11 +32,7 @@ The application uses the **Frankfurter API**, an open service based on reference
 
 2. **Current Quotes**
    - Request: `GET /latest?from=BRL`
-   - Normalization: Since the API returns the amount in foreign currency per `1 BRL`, the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais**:
-
-$$
-C_{\text{commercial}} = \frac{1}{R_{\text{BRL} \to X}}
-$$
+   - Normalization: Since the API returns the amount in foreign currency per `1 BRL`, the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais**.
 
 3. **30-Day Historical Series**
    - Request: `GET /{start_date}..{end_date}?from={CURRENCY}&to=BRL`
