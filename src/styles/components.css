@@ -217,7 +217,7 @@ select:focus {
 .badge-gold {
     background: var(--gold-soft);
     color: var(--gold);
-    border: 1px solid rgba(212, 175, 55, 0.3);
+    border: 1px solid #d4af374d;
     font-size: 0.75rem;
     font-weight: 600;
     padding: 4px 10px;
@@ -245,4 +245,178 @@ select:focus {
 .chart-box svg {
     width: 100%;
     display: block;
+}
+
+.iof-comparison-card {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.iof-comparison-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.iof-comparison-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.iof-comparison-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color:  var(--text-secondary);
+}
+
+.iof-modality-toggle {
+  display: inline-flex;
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-card);
+  padding: 4px;
+  gap: 4px;
+}
+
+.iof-modality-btn {
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.iof-modality-btn:hover {
+  color: var(--text-primary);
+}
+
+.iof-modality-btn.is-active {
+  background-color: var(--gold);
+  color: var(--text-primary);
+}
+
+.iof-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+}
+
+.iof-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.iof-table thead tr {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-table);
+}
+
+.iof-table th {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #a1a1aa;
+}
+
+.iof-th-diff {
+  color: var(--text-secondary);
+}
+
+.iof-badge {
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #10b98126;
+  color: #5cd30d;
+  font-size: 10px;
+  text-transform: none;
+}
+
+.iof-table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.iof-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.iof-table tbody tr:hover {
+  background-color: var(--bg-table-hover);
+}
+
+.iof-table tbody tr.is-highlight {
+  background-color: var(--bg-table);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.iof-table tbody tr.is-highlight .iof-td-mono {
+  color: var(--text-primary);
+}
+
+.iof-table td {
+  padding: 10px 16px;
+  color: var(--text-primary);
+}
+
+.iof-td-label {
+  color: var(--text-primary);
+}
+
+.iof-td-mono {
+  color: #e4e4e7;
+}
+
+.iof-td-diff {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.iof-diagnosis-box {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #10b98133;
+  background-color: #1af3ab0d;
+}
+
+.iof-diagnosis-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.iof-diagnosis-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.iof-diagnosis-economy {
+  font-size: 12px;
+  color: var(--gold);
+}
+
+.iof-diagnosis-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }

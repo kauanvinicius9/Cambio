@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { WorldCurrency } from "../data/rates";
-import type { SimulationDirection, SimulationParams } from "../core/types";
+import type { ModalityIOF, SimulationDirection, SimulationParams } from "../core/types";
+import { IofComparisonCard } from "../components/IofComparisonCard";
 
 const priorityCodes = ["USD", "EUR", "GBP", "ARS", "CLP", "CAD", "JPY"];
 
@@ -17,19 +18,39 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
   const [spreadText, setSpreadText] = useState<string>("2.0");
   const [feeText, setFeeText] = useState<string>("0");
   const [denominationText, setDenominationText] = useState<string>("10");
+  const [modality, setModality]  = useState<ModalityIOF>("cash");
+
+  // Limitações
+  const maxAmount = 100_000_000;
+  const maxSpread = 100;
+  const maxFee = 1_000_000;
+  const maxDenom = 100_000;
+
+  // Corta valor acima do máximo
+  const limitNumberText = (rawValue: string, max: number, min = 0) => {
+    if (rawValue === "") return "";
+    const parsed = parseFloat(rawValue);
+    if (Number.isNaN(parsed)) return "";
+    if (parsed > max) return String(max);
+    if (parsed < min) return String(min);
+    return rawValue;
+  }
+  
+  const amount = Math.min(maxAmount, Math.max(0, parseFloat(amountText) || 0));
+  const spread = Math.min(maxSpread, Math.max(0, parseFloat(spreadText) || 0));
+  const fee = Math.min(maxFee, Math.max(0, parseFloat(feeText) || 0));
+  const denomination = Math.min(maxDenom, Math.max(1, parseFloat(denominationText) || 10));
+  const iof = parseFloat(iofText);
+  const iofPercent = Number.isNaN(iof) ? 1.1 : iof;
+  const paymentMethod = iofPercent === 1.1 ? "cash_money" : "prepaid_card";
+  
+  const selectedCurrencyObj = currencies.find((c) => c.code === currency) as | (WorldCurrency & { rate?: number; bid?: number }) | undefined;
+  const commercialCotation = selectedCurrencyObj?.rate ?? selectedCurrencyObj?.bid ?? 5.7637;
 
   const priority = currencies.filter((c) => priorityCodes.includes(c.code));
   const others = currencies.filter((c) => !priorityCodes.includes(c.code));
 
   useEffect(() => {
-    const amount = Math.max(0, parseFloat(amountText) || 0);
-    const spread = Math.max(0, parseFloat(spreadText) || 0);
-    const fee = Math.max(0, parseFloat(feeText) || 0);
-    const denomination = Math.max(1, parseFloat(denominationText) || 10);
-    const iof = parseFloat(iofText);
-    const iofPercent = Number.isNaN(iof) ? 1.1 : iof;
-    const paymentMethod = iofPercent === 1.1 ? "cash_money" : "prepaid_card";
-
     onChange({ currency, amount, direction, paymentMethod, exchangeHouseSpread: spread, iofPercent, operationalFeeBRL: fee, banknoteDenomination: denomination });
   }, [currency, amountText, direction, iofText, spreadText, onChange, feeText, denominationText]);
 
@@ -51,7 +72,7 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
       <div className="input-group">
         <label htmlFor="amount-input" id="amount-label">{amountLabel}</label>
         <div className="amount-row">
-          <input type="number" id="amount-input" value={amountText} min="1" step="any" required onChange={(e) => setAmountText(e.target.value)}/>
+          <input type="number" id="amount-input" value={amountText} min="1" step="any" required onChange={(e) => setAmountText(limitNumberText(e.target.value, maxAmount, 0))}/>
           <select id="currency-select" aria-label="Selecionar moeda" value={currency} onChange={(e) => setCurrency(e.target.value)}>
 
             <optgroup label="Principais">
@@ -80,21 +101,26 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
 
         <div className="input-group">
           <label htmlFor="spread-input">Spread Casa (%)</label>
-          <input type="number" id="spread-input" value={spreadText} min="0" max="20" step="0.1" onChange={(e) => setSpreadText(e.target.value)}/>
+          <input type="number" id="spread-input" value={spreadText} min="0" max={maxSpread} step="0.1" onChange={(e) => setSpreadText(limitNumberText(e.target.value, maxSpread, 0))}/>
         </div>
 
         <div className="input-group">
-          <label htmlFor="spread-input">Tarifa Operacional (R$)</label>
-          <input type="number" id="fee-input" value={feeText} min="0" max="0.5" step="0.5" onChange={(e) => setFeeText(e.target.value)}/>
+          <label htmlFor="fee-input">Tarifa Operacional (R$)</label>
+          <input type="number" id="fee-input" value={feeText} min="0" max={maxFee} step="0.5" onChange={(e) => setFeeText(limitNumberText(e.target.value, maxFee, 0))}/>
         </div>
 
         {isCash && direction === "brl_to_foreign" && (
           <div className="input-group">
             <label htmlFor="denom-input">Múltiplo de cédula ({currency})</label>
-            <input type="number" id="denom-input" value={denominationText} min="1" step="1" onChange={(e) => setDenominationText(e.target.value)} />
+            <input type="number" id="denom-input" value={denominationText} min="1" step="1" onChange={(e) => setDenominationText(limitNumberText(e.target.value, maxDenom, 0))} />
           </div>
         )}
       </div>
+
+      <IofComparisonCard
+        selectedModality={modality}
+        onSelectModality={setModality}
+        input={{ valueBRL: amount, commercialCotation, spreadPercent: spread / 100, operationalFee: fee, smallerSchedule: denomination}}/>
     </form>
   );
 }
