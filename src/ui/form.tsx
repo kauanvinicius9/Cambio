@@ -8,9 +8,10 @@ const priorityCodes = ["USD", "EUR", "GBP", "ARS", "CLP", "CAD", "JPY"];
 export interface ConversorFormProps {
   currencies: WorldCurrency[];
   onChange: (params: SimulationParams) => void;
+  ratesInBRL: Record<string, number>;
 }
 
-export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
+export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFormProps) {
   const [direction, setDirection] = useState<SimulationDirection>("foreign_to_brl");
   const [currency, setCurrency] = useState<string>("USD");
   const [amountText, setAmountText] = useState<string>("1000");
@@ -44,8 +45,7 @@ export function ConversorForm({ currencies, onChange }: ConversorFormProps) {
   const iofPercent = Number.isNaN(iof) ? 1.1 : iof;
   const paymentMethod = iofPercent === 1.1 ? "cash_money" : "prepaid_card";
   
-  const selectedCurrencyObj = currencies.find((c) => c.code === currency) as | (WorldCurrency & { rate?: number; bid?: number }) | undefined;
-  const commercialCotation = selectedCurrencyObj?.rate ?? selectedCurrencyObj?.bid ?? 5.7637;
+  const commercialCotation = ratesInBRL?.[currency] ?? 5.7637;
 
   const priority = currencies.filter((c) => priorityCodes.includes(c.code));
   const others = currencies.filter((c) => !priorityCodes.includes(c.code));

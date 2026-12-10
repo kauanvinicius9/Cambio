@@ -106,7 +106,7 @@ export function App() {
         {loading ? (
           <p className="subtitle">Carregando moedas...</p>
         ) : (
-          <ConversorForm currencies={currencies} onChange={handleParamsChange}/>
+          <ConversorForm currencies={currencies} onChange={handleParamsChange} ratesInBRL={ratesInBRL}/>
         )}
       </main>
 
