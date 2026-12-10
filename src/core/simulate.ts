@@ -23,7 +23,10 @@ export function calculateUniversalExchange( params: SimulationParams, commercial
     const safeFeeBRL = Math.max(0, operationalFeeBRL);
 
     // Na venda de moeda estrangeira, a  casa paga menos. Na compra da moeda estrangeira, a casa cobra mais
-    const effectiveRateRaw = direction == "brl_to_foreign" ? commercialRateBrlPerUnit * (1 + exchangeHouseSpread / 100) : commercialRateBrlPerUnit * (1 - exchangeHouseSpread / 100);
+    const effectiveRateRaw = direction == "brl_to_foreign" 
+        ? commercialRateBrlPerUnit * (1 + exchangeHouseSpread / 100) 
+        : commercialRateBrlPerUnit * (1 - exchangeHouseSpread / 100);
+
     const safeEffectiveRate = Math.max(effectiveRateRaw, 1e-8);
 
     let sourceAmount = clampedAmount;
@@ -63,8 +66,13 @@ export function calculateUniversalExchange( params: SimulationParams, commercial
         sourceAmount = clampedAmount;
     }
 
-    const unitReference = direction === "foreign_to_brl" ? Math.max(clampedAmount, 1e-8) : Math.max(targetAmount, rawTargetAmount, 1e-8);
-    const vetBRLPerUnit = direction === "foreign_to_brl" ? totalBRL / unitReference : totalBRL / unitReference;
+    const unitReference = direction === "foreign_to_brl" 
+        ? Math.max(clampedAmount, 1e-8) 
+        : Math.max(targetAmount, rawTargetAmount, 1e-8);
+        
+    const vetBRLPerUnit = direction === "foreign_to_brl" 
+        ? totalBRL / unitReference 
+        : totalBRL / unitReference;
 
     return {
         sourceAmount: round2(sourceAmount),

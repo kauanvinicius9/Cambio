@@ -66,7 +66,14 @@ export function iofCalculateComparison(input: SimulationInput): ComparisonIOFRes
     const vetPercentEconomy = cardVET > 0 ? ((cardVET - cashVET) / cardVET) * 100 : 0;
     const betterOption: ModalityIOF = cashVET <= cardVET ? "cash" : "card";
 
-    const textAnalysis = generateDiagnosis(cash, card, IOFBRLdifference, vetDifference, receivedCurrencyDifference, vetPercentEconomy);
+    const textAnalysis = generateDiagnosis(
+        cash, 
+        card, 
+        IOFBRLdifference, 
+        vetDifference, 
+        receivedCurrencyDifference, 
+        vetPercentEconomy
+    );
 
     return {
         cash,

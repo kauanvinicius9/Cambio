@@ -51,10 +51,31 @@ export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFor
   const others = currencies.filter((c) => !priorityCodes.includes(c.code));
 
   useEffect(() => {
-    onChange({ currency, amount, direction, paymentMethod, exchangeHouseSpread: spread, iofPercent, operationalFeeBRL: fee, banknoteDenomination: denomination });
-  }, [currency, amountText, direction, iofText, spreadText, onChange, feeText, denominationText]);
+    onChange({ 
+      currency, 
+      amount, 
+      direction, 
+      paymentMethod, 
+      exchangeHouseSpread: spread, 
+      iofPercent, 
+      operationalFeeBRL: fee, 
+      banknoteDenomination: denomination
+     });
+  }, [
+      currency, 
+      amountText, 
+      direction, 
+      iofText, 
+      spreadText, 
+      onChange, 
+      feeText, 
+      denominationText
+  ]);
 
-  const amountLabel = direction === "foreign_to_brl" ? `Valor em ${currency}` : "Valor em Reais (BRL)";
+  const amountLabel = direction === "foreign_to_brl" 
+    ? `Valor em ${currency}` 
+    : "Valor em Reais (BRL)";
+    
   const isCash = parseFloat(iofText) === 1.1;
 
   return (
