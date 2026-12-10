@@ -1,4 +1,4 @@
-# Technical Documentation - Cambio
+## Technical Documentation - Cambio
 
 ## Overview
 
@@ -129,4 +129,3 @@ Each `push` on the branch `main`:
 - **Operacional Rate**: Service fee charged by the institution, like a contract, shipping, or service fee, and not a government tax.
 
 - **VET**: Total Effective Value (TEV). It is not an extra change, it is thr final result per unit of currency already adding everthing up: `Cotação + Spread + IOF + Tarifa`. The Central Bank requires institutions to show the TEV so the customer can actually compare how much each currency will really cost.
-

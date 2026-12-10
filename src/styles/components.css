@@ -278,36 +278,6 @@ select:focus {
   color:  var(--text-secondary);
 }
 
-.iof-modality-toggle {
-  display: inline-flex;
-  border-radius: 8px;
-  border: 2px solid var(--border-color);
-  background-color: var(--bg-card);
-  padding: 4px;
-  gap: 4px;
-}
-
-.iof-modality-btn {
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-secondary);
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.iof-modality-btn:hover {
-  color: var(--text-primary);
-}
-
-.iof-modality-btn.is-active {
-  background-color: var(--gold);
-  color: var(--text-primary);
-}
-
 .iof-table-wrapper {
   width: 100%;
   overflow-x: auto;

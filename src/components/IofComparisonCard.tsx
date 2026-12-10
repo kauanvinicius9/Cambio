@@ -23,7 +23,7 @@ const formatUSD = (value: number) => value.toLocaleString("en-US", {
     maximumFractionDigits: 2,
   });
 
-export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, selectedModality, onSelectModality }) => {
+export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, selectedModality }) => {
   const result = useMemo(() => iofCalculateComparison(input), [input]);
   const { cash, card } = result;
 
@@ -87,11 +87,6 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, sel
         <div>
           <h3 className="iof-comparison-title">Comparativo de Modalidade IOF</h3>
           <p className="iof-comparison-subtitle">Simulação lado a lado entre papel-moeda e cartão pré-pago internacional</p>
-        </div>
-
-        <div className="iof-modality-toggle">
-          <button type="button" onClick={() => onSelectModality("cash")} className={`iof-modality-btn ${selectedModality === "cash" ? "is-active" : ""}`}>Espécie (1,1%)</button>
-          <button type="button" onClick={() => onSelectModality("card")} className={`iof-modality-btn ${selectedModality === "card" ? "is-active" : ""}`}>Cartão Pré-Pago (3,5%)</button>
         </div>
       </div>
 
