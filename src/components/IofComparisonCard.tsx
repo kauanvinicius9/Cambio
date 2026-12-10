@@ -27,13 +27,6 @@ const formatBRL = (value: number, decimals = 2) => value.toLocaleString("pt-BR",
     maximumFractionDigits: decimals,
   });
 
-const formatUSD = (value: number) => value.toLocaleString("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-
 export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, currency, selectedModality }) => {
   const result = useMemo(() => iofCalculateComparison(input), [input]);
   const { cash, card } = result;
