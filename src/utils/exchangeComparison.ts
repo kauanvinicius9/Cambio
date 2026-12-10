@@ -104,5 +104,5 @@ function generateDiagnosis(
         ? ` Vale notar que, em espécie, R$ ${cash.changeNotConvertedBRL.toFixed(2)} voltam como troco por conta do múltiplo de cédulas.`
         : "";
 
-    return `A modalidade em Espécie (1,1%) oferece o menor VET (R$ ${cash.vet.toFixed(4)} contra R$ ${card.vet.toFixed(4)}), economizando ${impactCentsPerDolar} centavos por dólar adquirido (${percentEconomyVET.toFixed(2)}% mais eficiente). Mesmo pagando R$ ${Math.abs(IOFBRLdifference).toFixed(2)} a menos de IOF na espécie, você recebe ${receivedCurrencyDifference >= 0 ? `US$ ${receivedCurrencyDifference.toFixed(2)} a mais` : `US$ ${Math.abs(receivedCurrencyDifference).toFixed(2)} a menos`} na conversão final.${textChange}.`;
+    return `A modalidade em Espécie (1,1%) oferece o menor VET (R$ ${cash.vet.toFixed(4)} contra R$ ${card.vet.toFixed(4)}), economizando ${impactCentsPerDolar} centavos por dólar adquirido (${percentEconomyVET.toFixed(2)}% mais eficiente). Mesmo pagando R$ ${Math.abs(IOFBRLdifference).toFixed(2)} a menos de IOF na espécie, você recebe ${receivedCurrencyDifference >= 0 ? `US$ ${receivedCurrencyDifference.toFixed(2)} a mais` : `US$ ${Math.abs(receivedCurrencyDifference).toFixed(2)} a menos`} na conversão final.${textChange}`;
 }
