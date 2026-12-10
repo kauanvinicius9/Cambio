@@ -118,9 +118,16 @@ export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFor
       </div>
 
       <IofComparisonCard
+        currency={currency}
         selectedModality={modality}
         onSelectModality={setModality}
-        input={{ valueBRL: amount, commercialCotation, spreadPercent: spread / 100, operationalFee: fee, smallerSchedule: denomination}}/>
+        input={{ 
+          valueBRL: amount,
+          commercialCotation,
+          spreadPercent: spread / 100,
+          operationalFee: fee,
+          smallerSchedule: denomination
+        }}/>
     </form>
   );
 }

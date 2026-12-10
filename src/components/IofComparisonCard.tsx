@@ -1,9 +1,20 @@
 import React, { useMemo } from "react";
 import { iofCalculateComparison } from "../utils/exchangeComparison";
 import type { SimulationInput, ModalityIOF } from "../core/types";
-// import "./IofComparisonCard.css";
+
+function formatForeignCurrency(value: number, currencyCode: string): string {
+  try {
+    return new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: currencyCode
+    }).format(value);
+  } catch {
+    return `${currencyCode} ${value.toFixed(2)}`
+  }
+}
 
 interface IOFComparisonCardProps {
+  currency: string;
   input: SimulationInput;
   selectedModality: ModalityIOF;
   onSelectModality: (modality: ModalityIOF) => void;
@@ -23,13 +34,13 @@ const formatUSD = (value: number) => value.toLocaleString("en-US", {
     maximumFractionDigits: 2,
   });
 
-export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, selectedModality }) => {
+export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, currency, selectedModality }) => {
   const result = useMemo(() => iofCalculateComparison(input), [input]);
   const { cash, card } = result;
 
   const lines = [
     {
-      indicator: "Cotação Comercial (1 USD)",
+      indicator: `Cotação Comercial (1 ${currency})`,
       cash: formatBRL(cash.commercialCotation, 4),
       card: formatBRL(card.commercialCotation, 4),
       difference: "-",
@@ -65,18 +76,19 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, sel
     },
     {
       indicator: "Valor Final Recebido",
-      cash: `${formatUSD(cash.foreignCurrencyValue)} (cédulas)`,
-      card: `${formatUSD(card.foreignCurrencyValue)} (exato)`,
-      difference: `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatUSD(
-        Math.abs(result.cashReceivedDifference)
+      cash: `${formatForeignCurrency(cash.foreignCurrencyValue, currency)} (cédulas)`,
+      card: `${formatForeignCurrency(card.foreignCurrencyValue, currency)} (exato)`,
+      difference: `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatForeignCurrency(
+        Math.abs(result.cashReceivedDifference),
+        currency
       )}`,
       highlight: false,
     },
     {
-      indicator: "VET (Valor Efetivo Total / USD)",
+      indicator: `VET (Valor Efetivo Total / ${currency})`,
       cash: formatBRL(cash.vet, 4),
       card: formatBRL(card.vet, 4),
-      difference: `+ ${formatBRL(result.vetDifference, 4)} / USD`,
+      difference: `+ ${formatBRL(result.vetDifference, 4)} / ${currency}`,
       highlight: true,
     },
   ];
