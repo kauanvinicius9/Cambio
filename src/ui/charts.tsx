@@ -47,7 +47,17 @@ export function PriceHistoryChart({ points, currencyCode }: PriceHistoryChartPro
             }}
             labelFormatter={(label) => `Data: ${label}`}/>
 
-            <Area type="monotone" dataKey="rate" stroke="var(--gold)" strokeWidth={2.2} fill="url(#goldChartArea)" isAnimationActive={true} animationBegin={0} animationDuration={500} animationEasing="ease-out"/>
+            <Area 
+                type="monotone" 
+                dataKey="rate" 
+                stroke="var(--gold)" 
+                strokeWidth={2.2} 
+                fill="url(#goldChartArea)" 
+                isAnimationActive={true} 
+                animationBegin={0} 
+                animationDuration={500} 
+                animationEasing="ease-out"
+              />
           </AreaChart>
         </ResponsiveContainer>
       </div>
