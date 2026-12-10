@@ -25,7 +25,7 @@ export function ResultView({ result, currencyCode, direction }: ResultViewProps)
     const animatedFee = useAnimatedNumber(result.operationalFeeBRL);
     const animatedVET = useAnimatedNumber(result.vetBRLPerUnit);
 
-    const mainLabel = isSellingForeign ? `Você recebe aproximadamente (venda de ${formatForeign(result.sourceAmount, currencyCode)})` : "Você recebe aproximadamente"
+    const mainLabel = isSellingForeign ? `Você recebe aproximadamente (venda de ${formatForeign(result.sourceAmount, currencyCode)}).` : "Você recebe aproximadamente."
     const mainValue = isSellingForeign ? formatBRL(animatedTotal) : formatForeign(animatedTotal, currencyCode);
     const hasCashRounding = !isSellingForeign && result.roundedCashAmount !== undefined && Math.abs(result.rawTargetAmount - result.roundedCashAmount) > 0.001;
 
@@ -36,7 +36,7 @@ export function ResultView({ result, currencyCode, direction }: ResultViewProps)
                 <div className="result-value">{mainValue}</div>
                 {hasCashRounding && (
                     <p className="subtitle" style={{ marginTop: 4}}>
-                        Valor exato antes das cédulas: {formatForeign(result.rawTargetAmount, currencyCode)} (múltiplos de {result.denomidationUsed} {currencyCode})
+                        Valor exato antes das cédulas: {formatForeign(result.rawTargetAmount, currencyCode)} (múltiplos de {result.denomidationUsed} {currencyCode}).
                     </p>
                 )}
             </div>

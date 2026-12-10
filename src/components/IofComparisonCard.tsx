@@ -91,7 +91,7 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, cur
       <div className="iof-comparison-header">
         <div>
           <h3 className="iof-comparison-title">Comparativo de Modalidade IOF</h3>
-          <p className="iof-comparison-subtitle">Simulação lado a lado entre papel-moeda e cartão pré-pago internacional</p>
+          <p className="iof-comparison-subtitle">Simulação lado a lado entre papel-moeda e cartão pré-pago internacional.</p>
         </div>
       </div>
 
