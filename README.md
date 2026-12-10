@@ -79,9 +79,6 @@ Given the amount in the foreign currency:
 
 The interface uses custom CSS variables applied to the `data-theme` attribute on the root element, persisting user preference via `localStorage`:
 
-- **Dark Mode `[data-theme="dark"]`**: Matte black background (`#0C0C0C`), graphite cards (`#161616`), and metallic gold accents (`#D4AF37`);
-- **Light Mode `:root`**: Soft gray background (`#F5F5F5`), white cards (`#FFFFFF`), and dark gold accents (`#B88B2A`).
-
 ## Local Environment and Deployment Pipeline
 
 ### Prerequisites and Local Execution
@@ -101,7 +98,7 @@ Run development server
 npm run dev
 ```
 
-Generating build of production and validating TypeScript typing
+Generating build of production and validating TypeScript typing before to deployment
 
 ```powershell
 npm run build
