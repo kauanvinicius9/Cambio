@@ -43,7 +43,9 @@ export function PriceHistoryChart({ points, currencyCode }: PriceHistoryChartPro
                 return [`R$ ${value.toFixed(4)}`, currencyCode];
               }
               const numeric = Number(value);
-              return [Number.isFinite(numeric) ? `R$ ${numeric.toFixed(4)}` : "", currencyCode]
+              return [Number.isFinite(numeric) 
+                  ? `R$ ${numeric.toFixed(4)}` 
+                  : "", currencyCode]
             }}
             labelFormatter={(label) => `Data: ${label}`}/>
 

@@ -81,7 +81,10 @@ export function calculateUniversalExchange( params: SimulationParams, commercial
         targetAmount,
         rawTargetAmount: round2(rawTargetAmount),
         roundedCashAmount,
-        denomidationUsed: paymentMethod === "cash_money" ? Math.max(1, banknoteDenomination) : undefined,
+        denomidationUsed: paymentMethod === "cash_money" 
+            ? Math.max(1, banknoteDenomination) 
+            : undefined,
+            
         commercialRate: round4(commercialRateBrlPerUnit),
         effectiveRate: round4(safeEffectiveRate),
         spreadAmountBLR: round2(spreadAmountBRL),

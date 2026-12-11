@@ -57,7 +57,9 @@ function buildModalityScenario(
   const grossBase = availableValueAfterFee / (1 + rateIOF);
   const rawForeign = effectiveCotation > 0 ? grossBase / effectiveCotation : 0;
 
-  const foreignCurrencyValue = isCash ? Math.floor((rawForeign + 1e-9) / Math.max(1, smallerSchedule)) * Math.max(1, smallerSchedule) : Number(rawForeign.toFixed(2));
+  const foreignCurrencyValue = isCash 
+    ? Math.floor((rawForeign + 1e-9) / Math.max(1, smallerSchedule)) * Math.max(1, smallerSchedule) 
+    : Number(rawForeign.toFixed(2));
 
   const effectiveBase = foreignCurrencyValue * effectiveCotation;
   const appliedIOFBRL = effectiveBase * rateIOF;

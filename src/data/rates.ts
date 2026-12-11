@@ -39,8 +39,6 @@ export async function fetchAllCurrencies(): Promise<WorldCurrency[]> {
     ))
     .sort((a, b) => a.name.localeCompare(b.name, "pt-BR")); }
 
-// Busca todas as cotações atuais em relação ao BRL
-// Retorna um mapa onde o valor já está convertido para: Quantos BRL custa 1 unidade da moeda estrangeira
 export async function fetchLatestRatesFromBRL(): Promise<{ date: string; ratesInBRL: Record<string, number>; }> {
   const res = await fetch(`${APIBase}/latest?base=BRL`);
   if (!res.ok) throw new Error("Falha ao buscar cotações atuais");

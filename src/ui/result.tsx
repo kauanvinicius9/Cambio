@@ -1,8 +1,13 @@
 import type { SimulationResult, SimulationDirection } from "../core/types";
 import { useAnimatedNumber } from "../hooks/useAnimatedNumber";
 
-const formatBRL = (val: number, decimals = 2) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-const formatForeign  = (val: number, code: string) => val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ` ${code}`;
+const formatBRL = (val: number, decimals = 2) => val.toLocaleString("pt-BR", { 
+    style: "currency", currency: "BRL", minimumFractionDigits: decimals, maximumFractionDigits: decimals 
+});
+
+const formatForeign  = (val: number, code: string) => val.toLocaleString("pt-BR", { 
+    minimumFractionDigits: 2, maximumFractionDigits: 2 
+}) + ` ${code}`;
 
 export interface ResultViewProps {
     result: SimulationResult,
@@ -25,7 +30,10 @@ export function ResultView({ result, currencyCode, direction }: ResultViewProps)
     const animatedFee = useAnimatedNumber(result.operationalFeeBRL);
     const animatedVET = useAnimatedNumber(result.vetBRLPerUnit);
 
-    const mainLabel = isSellingForeign ? `Você recebe aproximadamente (venda de ${formatForeign(result.sourceAmount, currencyCode)}).` : "Você recebe aproximadamente."
+    const mainLabel = isSellingForeign 
+        ? `Você recebe aproximadamente (venda de ${formatForeign(result.sourceAmount, currencyCode)}).` 
+        : "Você recebe aproximadamente."
+        
     const mainValue = isSellingForeign ? formatBRL(animatedTotal) : formatForeign(animatedTotal, currencyCode);
     const hasCashRounding = !isSellingForeign && result.roundedCashAmount !== undefined && Math.abs(result.rawTargetAmount - result.roundedCashAmount) > 0.001;
 

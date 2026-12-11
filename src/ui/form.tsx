@@ -95,7 +95,9 @@ export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFor
       <div className="input-group">
         <label htmlFor="amount-input" id="amount-label">{amountLabel}</label>
         <div className="amount-row">
-          <input type="number" id="amount-input" value={amountText} min="1" step="any" required onChange={(e) => setAmountText(limitNumberText(e.target.value, maxAmount, 0))}/>
+          <input type="number" id="amount-input" value={amountText} min="1" step="any" required onChange={
+            (e) => setAmountText(limitNumberText(e.target.value, maxAmount, 0))
+          }/>
           <select id="currency-select" aria-label="Selecionar moeda" value={currency} onChange={(e) => setCurrency(e.target.value)}>
 
             <optgroup label="Principais">
@@ -124,18 +126,24 @@ export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFor
 
         <div className="input-group">
           <label htmlFor="spread-input">Spread Casa (%)</label>
-          <input type="number" id="spread-input" value={spreadText} min="0" max={maxSpread} step="0.1" onChange={(e) => setSpreadText(limitNumberText(e.target.value, maxSpread, 0))}/>
+          <input type="number" id="spread-input" value={spreadText} min="0" max={maxSpread} step="0.1" onChange={
+            (e) => setSpreadText(limitNumberText(e.target.value, maxSpread, 0))
+          }/>
         </div>
 
         <div className="input-group">
           <label htmlFor="fee-input">Tarifa Operacional (R$)</label>
-          <input type="number" id="fee-input" value={feeText} min="0" max={maxFee} step="0.5" onChange={(e) => setFeeText(limitNumberText(e.target.value, maxFee, 0))}/>
+          <input type="number" id="fee-input" value={feeText} min="0" max={maxFee} step="0.5" onChange={
+            (e) => setFeeText(limitNumberText(e.target.value, maxFee, 0))
+          }/>
         </div>
 
         {isCash && direction === "brl_to_foreign" && (
           <div className="input-group">
             <label htmlFor="denom-input">Múltiplo de cédula ({currency})</label>
-            <input type="number" id="denom-input" value={denominationText} min="1" step="1" onChange={(e) => setDenominationText(limitNumberText(e.target.value, maxDenom, 0))} />
+            <input type="number" id="denom-input" value={denominationText} min="1" step="1" onChange={
+              (e) => setDenominationText(limitNumberText(e.target.value, maxDenom, 0))
+            } />
           </div>
         )}
       </div>

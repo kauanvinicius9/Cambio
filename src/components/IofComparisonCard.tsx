@@ -72,10 +72,13 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, cur
       indicator: "Valor Final Recebido",
       cash: isSelling ? formatBRL(cash.foreignCurrencyValue) : `${formatForeignCurrency(cash.foreignCurrencyValue, currency)} (cédulas)`,
       card: isSelling ? formatBRL(card.foreignCurrencyValue) : `${formatForeignCurrency(card.foreignCurrencyValue, currency)} (exato)`,
-      difference: isSelling ? `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatBRL(Math.abs(result.cashReceivedDifference))}` : `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatForeignCurrency(
-        Math.abs(result.cashReceivedDifference),
-        currency
-      )}`,
+      difference: isSelling 
+        ? `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatBRL(Math.abs(result.cashReceivedDifference))}` 
+        : `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatForeignCurrency(
+          Math.abs(result.cashReceivedDifference),
+          currency
+        )
+      }`,
       highlight: false,
     },
     {
