@@ -25,11 +25,12 @@ const formatBRL = (value: number, decimals = 2) => value.toLocaleString("pt-BR",
     currency: "BRL",
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
-  });
+});
 
 export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, currency, selectedModality }) => {
   const result = useMemo(() => iofCalculateComparison(input), [input]);
   const { cash, card } = result;
+  const isSelling = input.direction === "foreign_to_brl";
 
   const lines = [
     {
@@ -69,9 +70,9 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, cur
     },
     {
       indicator: "Valor Final Recebido",
-      cash: `${formatForeignCurrency(cash.foreignCurrencyValue, currency)} (cédulas)`,
-      card: `${formatForeignCurrency(card.foreignCurrencyValue, currency)} (exato)`,
-      difference: `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatForeignCurrency(
+      cash: isSelling ? formatBRL(cash.foreignCurrencyValue) : `${formatForeignCurrency(cash.foreignCurrencyValue, currency)} (cédulas)`,
+      card: isSelling ? formatBRL(card.foreignCurrencyValue) : `${formatForeignCurrency(card.foreignCurrencyValue, currency)} (exato)`,
+      difference: isSelling ? `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatBRL(Math.abs(result.cashReceivedDifference))}` : `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatForeignCurrency(
         Math.abs(result.cashReceivedDifference),
         currency
       )}`,

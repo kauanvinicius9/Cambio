@@ -30,7 +30,9 @@ export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFor
   // Corta valor acima do máximo
   const limitNumberText = (rawValue: string, max: number, min = 0) => {
     if (rawValue === "") return "";
+
     const parsed = parseFloat(rawValue);
+
     if (Number.isNaN(parsed)) return "";
     if (parsed > max) return String(max);
     if (parsed < min) return String(min);
@@ -144,6 +146,7 @@ export function ConversorForm({ currencies, onChange, ratesInBRL }: ConversorFor
         onSelectModality={setModality}
         input={{ 
           valueBRL: amount,
+          direction,
           commercialCotation,
           spreadPercent: spread / 100,
           operationalFee: fee,

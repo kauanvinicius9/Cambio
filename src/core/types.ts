@@ -40,6 +40,7 @@ export interface SimulationInput {
     spreadPercent: number;
     operationalFee: number;
     smallerSchedule?: number;
+    direction?: SimulationDirection;
 }
 
 export interface ScenarioResult {
