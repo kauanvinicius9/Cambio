@@ -29,15 +29,17 @@ export function calculateUniversalExchange( params: SimulationParams, commercial
 
     const safeEffectiveRate = Math.max(effectiveRateRaw, 1e-8);
 
-    let sourceAmount = clampedAmount;
-    let rawTargetAmount = 0;
-    let targetAmount = 0;
+    let sourceAmount: number;
+    let rawTargetAmount: number;
+    let targetAmount: number;
     let roundedCashAmount: number | undefined;
-    let spreadAmountBRL = 0;
-    let iofAmountBRL = 0;
-    let totalBRL = 0;
+    let spreadAmountBRL: number;
+    let iofAmountBRL: number;
+    let totalBRL: number;
 
     if (direction === "foreign_to_brl") {
+        sourceAmount = clampedAmount;
+
         // Informa a quantidade de moeda estrangeira que quer converter pra BRL
         const grossBRL = clampedAmount * safeEffectiveRate;
         iofAmountBRL = grossBRL * (iofPercent / 100);
