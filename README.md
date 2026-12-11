@@ -17,16 +17,16 @@ The application uses the **Frankfurter API**, an open service based on reference
 ### Endpoints
 
 1. **Supported Currency Catalog**
-   - Request: `GET /currencies`
-   - Usage: Populates the currency selector with `ISO 4217` codes and descriptive names, prioritizing currencies with higher liquidity at the top of the list.
+  - Request: `GET /currencies`
+  - Usage: Populates the currency selector with `ISO 4217` codes and descriptive names, prioritizing currencies with higher liquidity at the top of the list.
 
 2. **Current Quotes**
-   - Request: `GET /latest?from=BRL`
-   - Normalization: Since the API returns the amount in foreign currency per `1 BRL`, the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais**.
+- Request: `GET /latest?from=BRL`
+  - Normalization: Since the API returns the amount in foreign currency per `1 BRL`, the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais**.
 
 3. **30-Day Historical Series**
-   - Request: `GET /{start_date}..{end_date}?from={CURRENCY}&to=BRL`
-   - Usage: Feeds the `PriceHistoryChart` (`src/ui/charts.tsx`) component, calculating the minimum, maximum, and trend curve values of the period.
+- Request: `GET /{start_date}..{end_date}?from={CURRENCY}&to=BRL`
+  - Usage: Feeds the `PriceHistoryChart` (`src/ui/charts.tsx`) component, calculating the minimum, maximum, and trend curve values of the period.
 
 ## Exchange Rate Calculation Engine
 
@@ -56,7 +56,7 @@ Given a desired amount in foreign currency:
 
 - **Amount after fixed fee**: `Valor Líquido = max(0, Valor BRL - Tarifa Fixa)`.
 - **Base without IOF**: `Base sem IOF = Valor Líquido / (1 + IOF / 100)`.
-- **IOF applied**: `IOF (BRL) Valor Líquido - Base sem IOF`.
+- **IOF applied**: `IOF (BRL) = Valor Líquido - Base sem IOF`.
 - **Theorical value in the foreign currency**: `Valor Bruto Moeda = Base sem IOF / Cotação Efetiva`.
 - **Cash rouding when applicable**: `Valor Entregue = floor(Valor Bruto Moeda / Múltiplo da Cédula) x Múltiplo da Cédula`. (If not cash: `Valor Entregue = Valor Bruto Moeda`).
 
