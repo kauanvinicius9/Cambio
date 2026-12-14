@@ -21,11 +21,11 @@ The application uses the **Frankfurter API**, an open service based on reference
   - Usage: Populates the currency selector with `ISO 4217` codes and descriptive names, prioritizing currencies with higher liquidity at the top of the list.
 
 2. **Current Quotes**
-- Request: `GET /latest?from=BRL`
+  - Request: `GET /latest?from=BRL`
   - Normalization: Since the API returns the amount in foreign currency per `1 BRL`, the module performs the mathematical inversion to obtain the unit price of the foreign currency in **Reais**.
 
 3. **30-Day Historical Series**
-- Request: `GET /{start_date}..{end_date}?from={CURRENCY}&to=BRL`
+  - Request: `GET /{start_date}..{end_date}?from={CURRENCY}&to=BRL`
   - Usage: Feeds the `PriceHistoryChart` (`src/ui/charts.tsx`) component, calculating the minimum, maximum, and trend curve values of the period.
 
 ## Exchange Rate Calculation Engine
