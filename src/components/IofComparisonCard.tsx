@@ -2,7 +2,9 @@ import React, { useMemo } from "react";
 import { iofCalculateComparison } from "../utils/exchangeComparison";
 import type { SimulationInput, ModalityIOF } from "../core/types";
 
-function formatForeignCurrency(value: number, currencyCode: string): string {
+function formatForeignCurrency(
+  value: number, currencyCode: string
+): string {
   try {
     return new Intl.NumberFormat("pt-BR", {
       style: "currency",
@@ -20,14 +22,18 @@ interface IOFComparisonCardProps {
   onSelectModality: (modality: ModalityIOF) => void;
 }
 
-const formatBRL = (value: number, decimals = 2) => value.toLocaleString("pt-BR", {
+const formatBRL = (
+  value: number, decimals = 2
+) => value.toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL",
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
 });
 
-export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, currency, selectedModality }) => {
+export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ 
+  input, currency, selectedModality 
+}) => {
   const result = useMemo(() => iofCalculateComparison(input), [input]);
   const { cash, card } = result;
   const isSelling = input.direction === "foreign_to_brl";
@@ -70,11 +76,22 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, cur
     },
     {
       indicator: "Valor Final Recebido",
-      cash: isSelling ? formatBRL(cash.foreignCurrencyValue) : `${formatForeignCurrency(cash.foreignCurrencyValue, currency)} (cédulas)`,
-      card: isSelling ? formatBRL(card.foreignCurrencyValue) : `${formatForeignCurrency(card.foreignCurrencyValue, currency)} (exato)`,
+      cash: isSelling 
+        ? formatBRL(cash.foreignCurrencyValue) 
+        : `${formatForeignCurrency(cash.foreignCurrencyValue, currency)} (cédulas)`,
+
+      card: isSelling 
+        ? formatBRL(card.foreignCurrencyValue) 
+        : `${formatForeignCurrency(card.foreignCurrencyValue, currency)} (exato)`,
+
       difference: isSelling 
-        ? `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatBRL(Math.abs(result.cashReceivedDifference))}` 
-        : `${result.cashReceivedDifference >= 0 ? "-" : "+"} ${formatForeignCurrency(
+        ? `${result.cashReceivedDifference >= 0 
+          ? "-" 
+          : "+"} ${formatBRL(Math.abs(result.cashReceivedDifference))}` 
+
+        : `${result.cashReceivedDifference >= 0 
+          ? "-" 
+          : "+"} ${formatForeignCurrency(
           Math.abs(result.cashReceivedDifference),
           currency
         )
@@ -104,11 +121,17 @@ export const IofComparisonCard: React.FC<IOFComparisonCardProps> = ({ input, cur
           <thead>
             <tr>
               <th>Indicador</th>
-              <th className={selectedModality === "cash" ? "is-selected" : ""}>Espécie (1,1%){result.betterOption === "cash" && (
+              <th className={selectedModality === "cash" 
+                ? "is-selected" 
+                : ""
+              }>Espécie (1,1%){result.betterOption === "cash" && (
                   <span className="iof-badge">Menor VET</span>
                 )}
               </th>
-              <th className={selectedModality === "card" ? "is-selected" : ""}>Cartão Pré-Pago (3,5%)</th>
+              <th className={selectedModality === "card" 
+                ? "is-selected" 
+                : ""
+              }>Cartão Pré-Pago (3,5%)</th>
               <th className="iof-th-diff">Impacto (Cartão vs. Espécie)</th>
             </tr>
           </thead>

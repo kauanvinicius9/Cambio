@@ -18,7 +18,6 @@ function getCurrencyNamePT(code: string, fallbackName: string): string {
     const translated = currencyFormatterPT.of(code);
     if (!translated) return fallbackName;
 
-    // Deixa a primeira letra maiúscula (ex: "dólar americano" -> "Dólar americano")
     return translated.charAt(0).toUpperCase() + translated.slice(1);
   } catch {
     return fallbackName;
@@ -28,6 +27,7 @@ function getCurrencyNamePT(code: string, fallbackName: string): string {
 // Busca todas as moedas disponíveis no mundo
 export async function fetchAllCurrencies(): Promise<WorldCurrency[]> {
   const res = await fetch(`${APIBase}/currencies`);
+
   if (!res.ok) throw new Error("Falha ao carregar lista de moedas");
   
   const data: Record<string, string> = await res.json();
@@ -39,11 +39,18 @@ export async function fetchAllCurrencies(): Promise<WorldCurrency[]> {
     ))
     .sort((a, b) => a.name.localeCompare(b.name, "pt-BR")); }
 
-export async function fetchLatestRatesFromBRL(): Promise<{ date: string; ratesInBRL: Record<string, number>; }> {
+export async function fetchLatestRatesFromBRL(): Promise<{ 
+  date: string; ratesInBRL: Record<string, number>; 
+}> {
   const res = await fetch(`${APIBase}/latest?base=BRL`);
   if (!res.ok) throw new Error("Falha ao buscar cotações atuais");
 
-  const data: { date: string; rates: Record<string, number> } = await res.json();
+  const data: { 
+    date: string;
+    rates: 
+    Record<string, number> 
+  } = await res.json();
+
   const ratesInBRL: Record<string, number> = {};
 
   for (const [code, unitsPerBRL] of Object.entries(data.rates)) {
@@ -56,7 +63,9 @@ export async function fetchLatestRatesFromBRL(): Promise<{ date: string; ratesIn
 }
 
 // Busca histórico de 30 dias de uma moeda específica para o gráfico
-export async function fetchCurrencyHistory( targetCode: string, days = 30 ): Promise<HistoricalPoint[]> {
+export async function fetchCurrencyHistory(
+  targetCode: string, days = 30
+): Promise<HistoricalPoint[]> {
   const end = new Date();
   const start = new Date();
 
@@ -68,10 +77,17 @@ export async function fetchCurrencyHistory( targetCode: string, days = 30 ): Pro
   const res = await fetch(url);
   if (!res.ok) throw new Error("Falha ao carregar histórico da moeda");
 
-  const data: { rates: Record<string, Record<string, number>> } = await res.json();
+  const data: {
+    rates: Record<string, Record<string, number>> 
+  } = await res.json();
 
   return Object.entries(data.rates).map(([date, rateObj]) => {
     const unitsPerBRL = rateObj[targetCode] || 1;
-    return { date, rate: Number((1 / unitsPerBRL).toFixed(4)), };
+    return { 
+      date,
+      rate: Number(
+        (1 / unitsPerBRL).toFixed(4)
+      ), 
+    };
   });
 }

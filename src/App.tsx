@@ -95,9 +95,15 @@ export function App() {
           <p id="rate-date" className="subtitle">{rateDate}</p>
         </div>
         
-        <button type="button" id="theme-toggle" className="theme-btn" aria-label="Alternar tema" onClick={
-          () => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}>{theme === "dark" ? "☀" : "☾"
-        }</button>
+        <button 
+          type="button" 
+          id="theme-toggle" 
+          className="theme-btn" 
+          aria-label="Alternar tema" 
+          onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+        >
+          {theme === "dark" ? "☀" : "☾"}
+        </button>
       </header>
 
       {error && (
@@ -110,22 +116,38 @@ export function App() {
         {loading ? (
           <p className="subtitle">Carregando moedas...</p>
         ) : (
-          <ConversorForm currencies={currencies} onChange={handleParamsChange} ratesInBRL={ratesInBRL}/>
+          <ConversorForm 
+            currencies={currencies} 
+            onChange={handleParamsChange} 
+            ratesInBRL={ratesInBRL}
+          />
         )}
       </main>
 
       {simulation && (
-        <ResultView result={simulation} currencyCode={params.currency} direction={params.direction}/>
+        <ResultView 
+          result={simulation} 
+          currencyCode={params.currency} 
+          direction={params.direction}
+        />
       )}
 
       <section className="card chart-card">
         <div className="chart-header">
           <h2 className="chart-title">Histórico (30 dias)</h2>
-          <span id="chart-pair" className="badge-gold">{params.currency} / BRL</span>
+          <span 
+            id="chart-pair" 
+            className="badge-gold"
+          >
+            {params.currency} / BRL
+          </span>
           
         </div>
         <div id="chart-container" className="chart-box">
-          <PriceHistoryChart points={history} currencyCode={params.currency} />
+          <PriceHistoryChart 
+            points={history} 
+            currencyCode={params.currency}
+          />
         </div>
       </section>
     </div>

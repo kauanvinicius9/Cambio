@@ -6,19 +6,25 @@ const round4 = (n: number) => Math.round((n + Number.EPSILON) * 10000) / 10000;
 export const maxSafeSimulationAmount = 1e12 
 // Até 1 trilhão
 
-function roundDownToDenomination(value: number, denomination: number): number {
+function roundDownToDenomination(
+    value: number, denomination: number
+): number {
     if (!denomination || denomination <= 0) return round2(value);
     return Math.floor((value + 1e-9) / denomination) * denomination;
 }
 
-/**
- * Cálculo universal de câmbio BRL <-> Qualquer moeda
- * @param params Parâmetros preenchidos pelo usuário
- * @param commercialRateBrlPerUnit Quantos reais BRL custa 1 unidade da moeda estrangeira
- */
-
-export function calculateUniversalExchange( params: SimulationParams, commercialRateBrlPerUnit: number): SimulationResult {
-    const { amount, direction, paymentMethod, exchangeHouseSpread, iofPercent, operationalFeeBRL = 0, banknoteDenomination = 10 } = params;
+export function calculateUniversalExchange(
+    params: SimulationParams, commercialRateBrlPerUnit: number
+): SimulationResult {
+    const { 
+        amount, 
+        direction, 
+        paymentMethod, 
+        exchangeHouseSpread, 
+        iofPercent, 
+        operationalFeeBRL = 0, 
+        banknoteDenomination = 10 
+    } = params;
     const clampedAmount = Math.min(Math.max(amount, 0), maxSafeSimulationAmount);
     const safeFeeBRL = Math.max(0, operationalFeeBRL);
 
@@ -43,7 +49,9 @@ export function calculateUniversalExchange( params: SimulationParams, commercial
         // Informa a quantidade de moeda estrangeira que quer converter pra BRL
         const grossBRL = clampedAmount * safeEffectiveRate;
         iofAmountBRL = grossBRL * (iofPercent / 100);
-        spreadAmountBRL = Math.abs(clampedAmount * (commercialRateBrlPerUnit - safeEffectiveRate));
+        spreadAmountBRL = Math.abs(clampedAmount * (
+            commercialRateBrlPerUnit - safeEffectiveRate
+        ));
         totalBRL = Math.max(0, grossBRL - iofAmountBRL - safeFeeBRL);
         rawTargetAmount = totalBRL;
         targetAmount = round2(rawTargetAmount);
@@ -54,7 +62,9 @@ export function calculateUniversalExchange( params: SimulationParams, commercial
         iofAmountBRL = Math.max(0,availableAfterFee - brlWithoutIof);
 
         rawTargetAmount = brlWithoutIof / safeEffectiveRate;
-        spreadAmountBRL = Math.abs(rawTargetAmount * (safeEffectiveRate - commercialRateBrlPerUnit))
+        spreadAmountBRL = Math.abs(
+            rawTargetAmount * (safeEffectiveRate - commercialRateBrlPerUnit)
+        )
 
         if (paymentMethod === "cash_money") {
             const denom = Math.max(1, banknoteDenomination);

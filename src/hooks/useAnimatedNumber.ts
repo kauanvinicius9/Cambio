@@ -1,13 +1,16 @@
 import { useState, useRef, useEffect } from "react";
 
 // Contagem de valores com animação
-export function useAnimatedNumber(target: number, duration = 600) {
+export function useAnimatedNumber(
+  target: number, duration = 600
+) {
   const [value, setValue] = useState(target);
   const currentValue = useRef(target);
 
   useEffect(() => {
     const startValue = currentValue.current;
     const startTime = performance.now();
+
     let frame: number;
 
     const animate = (now: number) => {

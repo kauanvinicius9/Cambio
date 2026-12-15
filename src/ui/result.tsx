@@ -35,7 +35,9 @@ export function ResultView({ result, currencyCode, direction }: ResultViewProps)
         : "Você recebe aproximadamente."
         
     const mainValue = isSellingForeign ? formatBRL(animatedTotal) : formatForeign(animatedTotal, currencyCode);
-    const hasCashRounding = !isSellingForeign && result.roundedCashAmount !== undefined && Math.abs(result.rawTargetAmount - result.roundedCashAmount) > 0.001;
+    const hasCashRounding = !isSellingForeign && result.roundedCashAmount !== undefined && Math.abs(
+        result.rawTargetAmount - result.roundedCashAmount
+    ) > 0.001;
 
     return (
         <section className="card result-card">

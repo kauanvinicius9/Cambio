@@ -8,7 +8,9 @@ export interface PriceHistoryChartProps {
   currencyCode: string;
 }
 
-export function PriceHistoryChart({ points, currencyCode }: PriceHistoryChartProps) {
+export function PriceHistoryChart({
+  points, currencyCode
+}: PriceHistoryChartProps) {
   if (points.length < 2) {
     return (
       <p className="subtitle">Sem dados suficientes para exibir o histórico</p>
